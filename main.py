@@ -11,6 +11,7 @@ init_session()
 
 conn = connect_database()
 create_user_table(conn)
+users = UserManager(conn, st.session_state.setdefault("failed_attempts", {}))
 
 st.title("CST1510 Data App")
 
@@ -29,7 +30,7 @@ else:
             password = st.text_input("Password", type="password")
             submitted = st.form_submit_button("Log in")
         if submitted:
-            ok, message = login_user(conn, username, password)
+            ok, message = users.login(username, password)
             if ok:
                 user = get_user(conn, username.strip())
                 role = user[3] if len(user) > 3 else "user"
@@ -48,7 +49,7 @@ else:
             if new_password != confirm:
                 st.error("The two passwords do not match.")
             else:
-                ok, message = register_user(conn, new_name, new_password)
+                ok, message = users.register(new_name, new_password)
                 if ok:
                     st.success(message)
                 else:

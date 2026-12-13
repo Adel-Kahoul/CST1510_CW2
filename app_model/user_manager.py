@@ -4,9 +4,6 @@ MAX_FAILED_ATTEMPTS = 3
 
 
 class UserManager:
-    def __init__(self, conn):
-        self.conn = conn
-        self.failed_attempts = {}
 
     def register(self, username, password):
         return register_user(self.conn, username, password)
@@ -23,6 +20,6 @@ class UserManager:
             self.failed_attempts[key] = self.failed_attempts.get(key, 0) + 1
         return ok, message
 
-def __init__(self, conn, failed_attempts=None):
-    self.conn = conn
-    self.failed_attempts = failed_attempts if failed_attempts is not None else {}
+    def __init__(self, conn, failed_attempts=None):
+        self.conn = conn
+        self.failed_attempts = failed_attempts if failed_attempts is not None else {}
