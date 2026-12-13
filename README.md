@@ -25,3 +25,13 @@ Then click Register to make an account and log in.
 To run the tests:
 
     python -m pytest tests
+
+## Project structure
+
+    main.py               home page: login and register
+    fetch_data.py         gets data from the API and saves DATA/raw.csv
+    load_data.py          puts the data into the database
+    app_model/            database, users, sessions and records code
+    pages/                Data, Dashboard and Manage pages
+    tests/                pytest tests
+    DATA/raw.csv          the cleaned data
