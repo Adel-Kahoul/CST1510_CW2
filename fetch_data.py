@@ -34,6 +34,7 @@ def tidy_data(df):
     table = df
     table = table.rename(columns=RENAME)
     table = table[KEEP]
+    table = table.replace("", pd.NA)
     table = table.dropna(subset=MUST_HAVE)
     return table
 
