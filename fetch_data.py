@@ -6,7 +6,7 @@ URL = "https://disease.sh/v3/covid-19/countries"
 PARAMS = {}
 RECORDS_KEY = None
 RENAME = {}
-KEEP = ["country", "continent", "cases", "deaths", "population"]     # <- your columns
+KEEP = ["country", "continent", "cases", "deaths", "population"]   
 MUST_HAVE = ["cases", "continent"]
 
 RAW_FILE = Path(__file__).resolve().parent / "DATA" / "raw.csv"

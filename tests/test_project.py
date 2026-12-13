@@ -7,6 +7,7 @@ from app_model.db import connect_database
 from app_model.records import delete_record, load_csv, search_records, update_record
 from app_model.schema import create_user_table
 from app_model.users import get_user, login_user, register_user
+from app_model.user_manager import UserManager
 
 
 def test_register_then_login(tmp_path):
@@ -89,3 +90,15 @@ def test_get_data_returns_none_when_the_request_fails(monkeypatch):
     monkeypatch.setattr(fetch_data.requests, "get", broken_get)
 
     assert fetch_data.get_data() is None
+
+def test_account_locks_after_three_wrong_passwords(tmp_path):
+    conn = connect_database(tmp_path / "test.db")
+    create_user_table(conn)
+    users = UserManager(conn)
+    users.register("sam", "password123")
+
+    for _ in range(3):
+        users.login("sam", "wrong")
+    ok, message = users.login("sam", "password123")
+
+    assert ok is False
